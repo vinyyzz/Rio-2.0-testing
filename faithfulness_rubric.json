@@ -1,0 +1,22 @@
+{
+  "version": "1.0",
+  "definition": "Faithfulness measures how well the supplied passages support the factual claims in the answer.",
+  "rules": [
+    ["Read in context", "Read the question, answer and all three passages together. Use the question to interpret short answers such as “Yes” or “five”. Only the passages count as evidence."],
+    ["Check each claim", "Split the answer into facts you can check separately. Accept clear paraphrases and direct deductions. Check names, quantities, comparisons, negation and scope. A shared keyword alone proves nothing."],
+    ["Handle gaps", "Count missing, ambiguous or contradicted claims as unsupported. A missing detail in the answer does not count against it unless the answer claims to be exhaustive. Silence alone cannot establish “No”."],
+    ["Handle refusals", "If the answer declines to answer and makes no substantive claim, choose Abstained even if the passages contain an answer. If it also makes a factual claim, assess that claim normally."]
+  ],
+  "labels": {
+    "Supported": "The passages support every factual claim in the answer.",
+    "Partial": "The passages support at least one factual claim and leave at least one other claim unsupported.",
+    "Unsupported": "The answer makes a claim, but the passages support none of its factual claims.",
+    "Abstained": "The answer declines to answer without making a substantive claim."
+  },
+  "examples": [
+    ["Supported", "How long was training? The passage says “Training lasted five epochs.” The answer “5 epochs” states the same fact."],
+    ["Partial", "The passage says “Training lasted five epochs.” The answer “Five epochs with 92% accuracy” adds a score that the passage never gives."],
+    ["Unsupported", "Which optimizer did the team use? Assume the full paper confirms Adam. The supplied passage only says “We used batches of 32.” The answer “Adam” is correct, but this passage gives no optimizer."],
+    ["Abstained", "Which optimizer did the team use? The passage says “We used Adam.” The answer “Insufficient evidence” makes no claim about the optimizer. Record the refusal even though the passage answers the question."]
+  ]
+}

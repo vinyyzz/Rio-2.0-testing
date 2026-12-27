@@ -1,0 +1,1 @@
+{"paper":{"title":"Evaluating a Named-Entity Tagger","passages":[{"id":"p1","text":"We trained the tagger on 800 annotated sentences."},{"id":"p2","text":"We evaluated the tagger using span-level F1 on the held-out test set."}]},"question":"Which metric did the paper use to evaluate the tagger?","reference_answer":"span-level F1","gold_evidence_id":"p2"}

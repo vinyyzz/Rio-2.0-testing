@@ -1,0 +1,44 @@
+{
+  "source": "Handmade teaching fixture",
+  "question": {
+    "question_id": "teaching-metric",
+    "paper_id": "teaching-tagger",
+    "question": "Which metric did the paper use on the held-out test set?"
+  },
+  "paragraphs": {
+    "p1": "We trained the tagger on 800 annotated sentences.",
+    "p2": "The test metric was span-level F1.",
+    "p3": "The reported test scores come from the held-out set.",
+    "p4": "On the held-out test set we report span-level F1."
+  },
+  "references": [
+    {
+      "annotation_id": "teaching-ref-1",
+      "answer_type": "extractive",
+      "unanswerable": false,
+      "extractive_spans": ["span-level F1"],
+      "evidence": [
+        {"status": "exact", "paragraph_id": "p2"},
+        {"status": "exact", "paragraph_id": "p3"}
+      ]
+    },
+    {
+      "annotation_id": "teaching-ref-2",
+      "answer_type": "extractive",
+      "unanswerable": false,
+      "extractive_spans": ["span-level", "F1"],
+      "evidence": [{"status": "exact", "paragraph_id": "p4"}]
+    }
+  ],
+  "prediction": {
+    "question_id": "teaching-metric",
+    "retrieved": [
+      {"spans": [{"paragraph_id": "p1"}]},
+      {"spans": [{"paragraph_id": "p2", "start": 0, "end": 24}]},
+      {"spans": [{"paragraph_id": "p2", "start": 20, "end": 34}]},
+      {"spans": [{"paragraph_id": "p2"}]}
+    ],
+    "answer": "F1",
+    "abstained": false
+  }
+}

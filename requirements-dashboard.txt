@@ -1,0 +1,2 @@
+# Install alongside the frozen experiment requirements for Step 8.
+streamlit==1.52.2

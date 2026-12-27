@@ -1,0 +1,8 @@
+# The benchmark and evaluator use only the standard library. Step 3 uses pytest for checks.
+pytest==9.2.0
+# Step 5 uses CPU MiniLM embeddings and NumPy cosine similarity.
+numpy==2.5.5
+sentence-transformers==5.7.0
+transformers==4.57.6
+torch==2.15.0
+huggingface-hub==0.36.2
